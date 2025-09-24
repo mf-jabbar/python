@@ -85,7 +85,8 @@ class BeardForgeAPITester:
                     self.log_test("User Registration", False, "Missing access_token or user in response", data)
             elif response.status_code == 400 and "already registered" in response.text:
                 self.log_test("User Registration", True, "User already exists (expected for repeat tests)")
-                return True
+                # Try to login since user exists
+                return self.test_user_login()
             else:
                 self.log_test("User Registration", False, f"Status: {response.status_code}", response.text)
                 
