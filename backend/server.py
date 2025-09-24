@@ -413,7 +413,7 @@ async def upload_photo(
 
 @api_router.get("/photos")
 async def get_photos(current_user: User = Depends(get_current_user)):
-    photos = await db.photos.find({"user_id": current_user.id}).sort("created_at", -1).to_list(50)
+    photos = await db.photos.find({"user_id": current_user.id}, {"_id": 0}).sort("created_at", -1).to_list(50)
     return photos
 
 @api_router.get("/recommendations")
